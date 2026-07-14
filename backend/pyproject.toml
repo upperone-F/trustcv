@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustcv-backend-b"
+version = "0.1.0"
+description = "TrustCV Backend-B: credential, template, evidence, review, revocation and correction services"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.116.1",
+  "uvicorn[standard]==0.35.0",
+  "pydantic==2.11.7",
+  "pydantic-settings==2.10.1",
+  "SQLAlchemy==2.0.41",
+  "alembic==1.16.4",
+  "pyodbc==5.2.0",
+  "pymssql==2.3.7",
+  "python-multipart==0.0.20",
+  "jsonschema==4.25.0",
+  "cryptography==45.0.5",
+  "argon2-cffi==25.1.0",
+  "minio==7.2.16",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest==8.4.1",
+  "pytest-cov==6.2.1",
+  "httpx==0.28.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --disable-warnings --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+
